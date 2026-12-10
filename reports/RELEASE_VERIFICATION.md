@@ -33,3 +33,10 @@ not a guarantee of absence of vulnerabilities.
 
 Vercel CLI authentication check returned "Logged out". Render/Railway credentials were not
 available in the execution environment. Hosting has not been published.
+
+## Remote CI evidence
+GitHub Actions run 48460300948 succeeded for commit 49e731754ffe85b2749e407e432b6c45b4bd7985.
+Linux dependency installation, lint, tests, secret-pattern scan, advisory scans, TypeScript/build,
+Compose validation, API/frontend image builds and standalone broker image build all passed.
+Local Docker remains unavailable; remote build evidence supersedes the earlier build blocker.
+Offline official broker evaluation under the prescribed limits remains unverified.

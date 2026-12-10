@@ -32,5 +32,29 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose build api frontend
       - run: docker build -f Dockerfile.broker -t neurosymbiotrust-broker:ci .
-
-
+      - name: Start isolated demo services
+        run: docker compose up -d --wait --wait-timeout 120
+      - name: Verify container API and frontend boundary
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import urlopen, Request
+          from urllib.error import HTTPError
+          for port in (8300, 8080):
+              prefix = "" if port == 8300 else "/api"
+              base = f"http://127.0.0.1:{port}{prefix}"
+              assert json.load(urlopen(base + "/health"))["mode"] == "demo"
+              assert json.load(urlopen(base + "/ready"))["status"] == "ready"
+              assert json.load(urlopen(base + "/simulation"))["upstream_calls"] == 0
+              assert json.load(urlopen(base + "/snapshot"))["events"] == []
+              try:
+                  urlopen(Request(base + "/policy", data=b"{}", headers={"Content-Type":"application/json"}))
+                  raise AssertionError("Public policy mutation accepted")
+              except HTTPError as error:
+                  assert error.code == 403
+          assert b"NeuroSymbioTrust" in urlopen("http://127.0.0.1:8080/").read()
+          print("PASS: demo containers, proxy, readiness, simulation and write isolation")
+          PY
+      - name: Stop demo services
+        if: always()
+        run: docker compose down --volumes

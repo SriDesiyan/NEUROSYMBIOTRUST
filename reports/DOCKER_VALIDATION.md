@@ -1,2 +1,12 @@
-# Container validation
-BLOCKED BY PREREQUISITE. Docker CLI, Docker Desktop binary and Podman were not found on the evaluation host. The Compose limits are configuration, not proof of enforced isolation or resource use. No image size, container startup time, CPU peak or RSS is reported. Build-time dependency retrieval requires preparation. Offline network enforcement requires an internal container network shared with the sandbox services, not a blanket network disable that breaks MCP. Persistent event and checkpoint mounts must be writable by UID 65532. Never include local state or keys in the build context.
+﻿# Container validation
+
+GitHub Actions run 48460300948 on commit 49e731754ffe85b2749e407e432b6c45b4bd7985 passed:
+- docker compose config --quiet
+- docker compose build api frontend
+- docker build -f Dockerfile.broker -t neurosymbiotrust-broker:ci .
+
+Evidence: https://github.com/SriDesiyan/NEUROSYMBIOTRUST/actions/runs/48460300948
+
+This verifies Linux image builds. It does not establish a resource-constrained offline official
+broker evaluation. A demo startup smoke check is included in the subsequent CI revision.
+The local workstation has no Docker daemon. No image size, peak RSS or CPU measurements are claimed.

@@ -90,7 +90,7 @@ docker compose up --build
 ```
 
 Console: http://localhost:8080. API: http://localhost:8300.
-Docker execution is **unverified on this host**; see [deployment](docs/DEPLOYMENT_GUIDE.md).
+Docker images build successfully in GitHub CI; offline official-broker execution remains unverified. See [deployment](docs/DEPLOYMENT_GUIDE.md).
 
 ## Private MCP and Sentinel
 
@@ -161,3 +161,4 @@ Read [architecture](docs/ARCHITECTURE.md), [release verification](reports/RELEAS
 ## License
 
 Original code: [MIT](LICENSE). Upstream attribution: [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is a new release, not a retroactive change to a frozen competition submission.
+
