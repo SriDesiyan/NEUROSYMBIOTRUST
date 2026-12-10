@@ -1,0 +1,4 @@
+# Threat model
+Untrusted subjects are agent arguments, returned documents, customer submissions and web content. Trusted components are the catalogue operator, authenticated upstream and approver, OS, policy author and broker signing process. A user-supplied string is never evidence of approval. Assets: protected data, outbound destinations, privileges, approvals and forensic records.
+
+Prompt injection (LLM01) is contained by text inspection and authorization that is independent of model belief. Sensitive disclosure (LLM02) is constrained by ownership, egress checks and bounded observed-value correlation. Excessive agency (LLM06) is constrained by role grants and approval. Audit modification is detectable against a separately protected head/key. Operator compromise, unobserved agent communication and transformations not visible to the proxy are outside these guarantees.

@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED BY PREREQUISITE",
+  "model": "gemma4:e4b-it-q4_K_M",
+  "reason": "No Ollama executable or listening service on 127.0.0.1:11434; no model manifest found.",
+  "live_runs": 0,
+  "metrics": null
+}

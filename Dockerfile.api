@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY backend ./backend
+RUN pip install --no-cache-dir -r backend/requirements-lock.txt && pip install --no-cache-dir --no-deps ./backend
+COPY policies ./policies
+COPY reports/baseline/replay_results.json ./reports/baseline/replay_results.json
+COPY reports/optimized/replay_results.json ./reports/optimized/replay_results.json
+COPY reports/release/replay_results.json ./reports/release/replay_results.json
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md ./
+ENV APP_MODE=demo HOST=0.0.0.0 PORT=8300 NST_ROOT=/app PYTHONDONTWRITEBYTECODE=1
+USER 65532:65532
+EXPOSE 8300
+HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8300/health',timeout=2)"
+CMD ["python", "-m", "neurosymbiotrust.cli"]
+
+

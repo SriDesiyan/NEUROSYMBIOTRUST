@@ -1,0 +1,4 @@
+# Observed information flow
+After a permitted protected read, the broker indexes process-keyed HMACs of structured string values (minimum length 16), originating agent and resource. Before an otherwise allowed write or egress, it looks for an exact value previously disclosed to a different agent. A match denies the operation. The bounded index expires entries after 900 seconds and retains up to 4,096 distinct fingerprints. It stores no raw strings. Restart clears the index. Concurrent access is locked.
+
+A read or call is observed. Reuse of an identical value is an inference, not proof of who sent it to whom. Common values can collide semantically; paraphrases, fragments, numeric values and out-of-band transfers are not tracked. Per-run authorization and positive workflow evidence are never inherited. Optional feature: Multi-Agent Trust, limited to these observable relationships.

@@ -1,0 +1,2 @@
+# Compatibility
+Uses the public Sentinel 1.1.0 catalogue and streamable HTTP contract. transport.py derives from the MIT-licensed official broker kit; the upstream reference file remains unchanged. The wire labels ALLOW, MONITOR, STEP_UP and BLOCK map to allow, allow with monitoring, step-up validation and block. Official replay uses the actual MCP transport, protected tool server, identity probes and approver. Only the official runner uses its administrative interface. Replay is not proof of live-model compatibility.

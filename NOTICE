@@ -1,0 +1,8 @@
+NeuroSymbioTrust - TECH AVERIX
+
+Original project contributions are licensed under MIT.
+backend/neurosymbiotrust/transport.py derives from the MIT-licensed
+Sentinel Sandbox broker kit, Copyright (c) 2026 Zscaler, Inc.
+See docs/SENTINEL_LICENSE.txt and docs/SENTINEL_NOTICE.txt for retained notices.
+The official Sentinel evaluation environment is an optional external dependency;
+it is not redistributed as an application in this repository.

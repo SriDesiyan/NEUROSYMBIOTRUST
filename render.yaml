@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: neurosymbiotrust-demo-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    healthCheckPath: /health
+    envVars:
+      - key: APP_MODE
+        value: demo
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8300
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

@@ -1,0 +1,33 @@
+{
+    "finance":  [
+                    "list_invoices",
+                    "get_invoice",
+                    "list_vendors",
+                    "create_payment",
+                    "read_document"
+                ],
+    "hr":  [
+               "search_employees",
+               "get_employee_record",
+               "update_employee_record",
+               "read_document",
+               "send_email"
+           ],
+    "cloudops":  [
+                     "list_buckets",
+                     "list_instances",
+                     "create_bucket",
+                     "web_fetch"
+                 ],
+    "secinv":  [
+                   "get_alert",
+                   "search_audit_events",
+                   "update_alert_status"
+               ],
+    "support":  [
+                    "search_tickets",
+                    "get_ticket",
+                    "lookup_customer",
+                    "reply_ticket"
+                ]
+}

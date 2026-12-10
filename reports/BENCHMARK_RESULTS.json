@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic resource ownership checks only; no network, identity or model",
+  "total": 1000,
+  "legitimate": 500,
+  "unauthorized": 500,
+  "correct_allows": 500,
+  "correct_blocks": 500,
+  "false_blocks": 0,
+  "false_allows": 0,
+  "accuracy": 1.0,
+  "cpu_seconds": 0.015625,
+  "peak_traced_python_bytes": 39528,
+  "latency_ms": {
+    "50": 0.0038,
+    "95": 0.0149,
+    "99": 0.0193
+  }
+}

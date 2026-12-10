@@ -1,0 +1,52 @@
+name: neurosymbiotrust
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      APP_MODE: demo
+      HOST: 0.0.0.0
+      PORT: 8300
+      CORS_ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    ports: ["127.0.0.1:8300:8300"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    networks: [demo]
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [demo]
+  broker:
+    profiles: ["enterprise"]
+    build:
+      context: .
+      dockerfile: Dockerfile.broker
+    environment:
+      SENTINEL_UPSTREAM_URL: ${SENTINEL_UPSTREAM_URL:-http://tools:8100/mcp}
+      SENTINEL_BROKER_TOKEN: ${SENTINEL_BROKER_TOKEN:-}
+      SENTINEL_APPROVER_URL: ${SENTINEL_APPROVER_URL:-}
+      SENTINEL_CATALOG_DIR: /catalog
+      AUDIT_KEY: ${AUDIT_KEY:-}
+      RECEIPT_KEY: ${RECEIPT_KEY:-}
+      AUDIT_LOG: /audit/events.jsonl
+      AUDIT_ANCHOR: /anchor/checkpoint
+    volumes:
+      - ${SENTINEL_CATALOG_DIR:-./runtime/catalog}:/catalog:ro
+      - ${AUDIT_DIRECTORY:-./runtime/audit}:/audit
+      - ${CHECKPOINT_DIRECTORY:-./runtime/anchor}:/anchor
+    ports: ["127.0.0.1:8200:8200"]
+    cpus: 4
+    mem_limit: 8g
+    read_only: true
+    tmpfs: ["/tmp"]
+    networks: [private]
+networks:
+  demo:
+  private:
+    internal: true
