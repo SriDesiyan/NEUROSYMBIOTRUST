@@ -81,7 +81,8 @@ async def boundary(request, call_next):
         while window and window[0] < now - 60:
             window.popleft()
         allowed = len(window) < 120
-        window.append(now)
+        if allowed:
+            window.append(now)
         rate[client] = window
         while len(rate) > 4096:
             rate.popitem(last=False)

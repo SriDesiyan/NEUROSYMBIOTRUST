@@ -10,3 +10,6 @@ Evidence: https://github.com/SriDesiyan/NEUROSYMBIOTRUST/actions/runs/4846030094
 This verifies Linux image builds. It does not establish a resource-constrained offline official
 broker evaluation. A demo startup smoke check is included in the subsequent CI revision.
 The local workstation has no Docker daemon. No image size, peak RSS or CPU measurements are claimed.
+
+Run 48460671642 also passed container startup, readiness, frontend API proxy, synthetic simulation and public policy-write rejection.
+Evidence: https://github.com/SriDesiyan/NEUROSYMBIOTRUST/actions/runs/48460671642

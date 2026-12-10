@@ -1,4 +1,4 @@
-﻿# NeuroSymbioTrust
+# NeuroSymbioTrust
 ### AI-Catalyzed Zero Trust Security & Autonomous Agent Governance Ecosystem
 
 **Developed by TECH AVERIX.** Verify Every Agent. Secure Every Action. Prove Every Decision.
@@ -126,7 +126,7 @@ Linux uses bash run.sh with the same arguments. The adapter discovers the instal
 | Step-up rate | 46.7% |
 | Decision mismatches | 0 |
 | p50 / p99 tool-path latency | 102.38 / 218.34 ms |
-| Independent tests | 21 passed, 14 subtests |
+| Independent tests | 22 passed, 14 subtests |
 | TypeScript and production frontend build | Passed |
 
 Timings reflect the shared development host and include tool execution; they are not isolated broker overhead. Live-model and 4-vCPU/8-GB container validation remain unevaluated.

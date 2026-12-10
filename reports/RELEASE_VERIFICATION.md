@@ -1,9 +1,9 @@
-﻿# Release verification - 0.2.0
+# Release verification - 0.2.0
 
 The pre-refactor checkpoint is retained locally in ignored reports/release-checkpoint/source.zip. The target remote had no refs and the product had no Git history when inspected.
 
 ## Actual results
-- Independent tests: 21 passed, 14 subtests. Initial line coverage 48%; unit coverage excludes the official subprocess replay.
+- Independent tests: 22 passed, 14 subtests. Line coverage 52%; unit coverage excludes the official subprocess replay.
 - npm ci, TypeScript check and Vite production build: passed.
 - npm audit --omit=dev: zero reported vulnerabilities.
 - Official Bronze: PASS.
@@ -15,7 +15,7 @@ The pre-refactor checkpoint is retained locally in ignored reports/release-check
 The official evaluator ran from a temporary location outside the product. No sibling import remains in product runtime.
 
 ## Blockers
-Docker CLI/daemon unavailable; container build and offline resource envelope not claimed.
+Local Docker CLI/daemon unavailable; remote builds and demo startup passed. Offline resource envelope remains unverified.
 Ollama/model unavailable; no live-model result.
 Public hosting requires authenticated provider access; no deployed URL is inferred from configuration.
 

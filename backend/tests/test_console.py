@@ -1,4 +1,8 @@
 import os
+import hashlib
+import json
+import tempfile
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -57,8 +61,45 @@ class Management(unittest.TestCase):
             self.assertEqual(self.client.get("/simulation").status_code, 401)
             self.assertEqual(self.client.post("/policy", json={}).status_code, 401)
 
+    def test_private_policy_update_and_stale_revision(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "grants.json"
+            path.write_text('{"finance":["list_invoices"]}')
+            original = hashlib.sha256(path.read_bytes()).hexdigest()
+
+            def catalogue(name):
+                return {"finance": {}} if name == "agents" else {"list_invoices": {}}
+
+            with (
+                patch.object(api, "MODE", "enterprise"),
+                patch.object(api, "POLICY", path),
+                patch.dict(os.environ, {"NST_ADMIN_TOKEN": "test-only"}),
+                patch("neurosymbiotrust.catalog.load", side_effect=catalogue),
+            ):
+                headers = {"Authorization": "Bearer test-only", "If-Match": original}
+                self.assertEqual(
+                    self.client.post(
+                        "/policy", json={"finance": ["unknown"]}, headers=headers
+                    ).status_code,
+                    400,
+                )
+                self.assertEqual(
+                    self.client.post(
+                        "/policy", json={"finance": []}, headers=headers
+                    ).status_code,
+                    200,
+                )
+                self.assertEqual(json.loads(path.read_text()), {"finance": []})
+                self.assertEqual(
+                    self.client.post(
+                        "/policy", json={"finance": ["list_invoices"]}, headers=headers
+                    ).status_code,
+                    409,
+                )
+
     def test_rate_limit_is_bounded(self):
         for _ in range(120):
             self.client.get("/health")
         self.assertEqual(self.client.get("/health").status_code, 429)
         self.assertLessEqual(len(api.rate), 4096)
+        self.assertLessEqual(len(next(iter(api.rate.values()))), 120)
