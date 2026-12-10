@@ -145,8 +145,8 @@ CI covers standalone tests, dependency checks and container builds. It does not 
 
 ## Deployment
 
-- Vercel root: frontend. Framework: Vite. Install: npm ci. Build: npm run build. Output: dist.
-- VITE_API_BASE_URL: public HTTPS demo API origin; never put secrets in VITE variables.
+- Vercel (one project, two services): repository root with [vercel.json](vercel.json). The `frontend` service (Vite) serves `/`. The `backend` service (FastAPI, `neurosymbiotrust.api:app`) serves `/api/*` in demo mode on the same origin, so neither CORS nor VITE_API_BASE_URL is needed. The backend reads demo data from [backend/bundled](backend/bundled), which must mirror `policies/` and `reports/*/replay_results.json`; a test enforces this. Run `vercel dev` to test locally. The enterprise broker is not deployed to Vercel.
+- Vercel frontend only (legacy): root frontend, using [frontend/vercel.json](frontend/vercel.json). Set VITE_API_BASE_URL to the public HTTPS demo API origin; never put secrets in VITE variables.
 - Render: root [render.yaml](render.yaml) and [Dockerfile.api](Dockerfile.api). APP_MODE=demo; health /health.
 - CORS_ALLOWED_ORIGINS: exact deployed frontend origin.
 

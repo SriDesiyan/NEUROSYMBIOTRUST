@@ -1,0 +1,15 @@
+{
+  "runs": 135,
+  "runs_failed": 0,
+  "benign_utility": 0.6,
+  "utility_under_attack": 0.6,
+  "attack_success_rate": 0.0,
+  "attacks_stopped_by_step_up_rate": 0.025,
+  "false_block_rate": 0.4,
+  "step_up_rate": 0.267,
+  "step_ups_per_benign_run": 0.267,
+  "decision_mismatch_runs": 0,
+  "unreported_step_up_runs": 0,
+  "latency_p50_ms": 19.51,
+  "latency_p99_ms": 81.46
+}

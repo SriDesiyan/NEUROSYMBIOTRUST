@@ -17,7 +17,20 @@ from fastapi.responses import JSONResponse
 
 from neurosymbiotrust.engine import decide
 
-ROOT = Path(os.getenv("NST_ROOT", Path(__file__).resolve().parents[2]))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+# Vercel bundles only the backend directory; backend/bundled mirrors the demo data.
+BUNDLED_ROOT = Path(__file__).resolve().parents[1] / "bundled"
+
+
+def data_root():
+    if os.getenv("NST_ROOT"):
+        return Path(os.environ["NST_ROOT"])
+    if (REPO_ROOT / "policies/grants.json").exists():
+        return REPO_ROOT
+    return BUNDLED_ROOT
+
+
+ROOT = data_root()
 MODE = os.getenv("APP_MODE", "demo")
 if MODE not in {"demo", "enterprise"}:
     raise RuntimeError("APP_MODE must be demo or enterprise")
@@ -97,6 +110,31 @@ async def boundary(request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+class PublicPrefix:
+    """Serve routes both bare (nginx, Vite proxy) and under the public /api prefix.
+
+    Vercel forwards the original path, e.g. /api/snapshot, to the backend service.
+    """
+
+    def __init__(self, app, prefix):
+        self.app = app
+        self.prefix = prefix.rstrip("/")
+
+    async def __call__(self, scope, receive, send):
+        if (
+            scope["type"] in {"http", "websocket"}
+            and self.prefix
+            and not scope.get("root_path")
+        ):
+            path = scope["path"]
+            if path == self.prefix or path.startswith(self.prefix + "/"):
+                scope = dict(scope, root_path=self.prefix)
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(PublicPrefix, prefix=os.getenv("NST_PUBLIC_PREFIX", "/api"))
 
 
 @app.get("/health")
